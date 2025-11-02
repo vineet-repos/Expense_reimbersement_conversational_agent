@@ -1,0 +1,22 @@
+# Ignore virtual environments
+venv/
+.env
+
+# Python cache and compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+
+# Large generated files
+*.log
+*.sqlite
+*.db
+vectorstore/
+data/

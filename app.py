@@ -62,19 +62,21 @@ if uploaded_file:
         # We'll call tools via agent.run instructions (agent will pick tools)
         # First instruct agent to classify
         classify_prompt = f"Use ClassifyReceipt tool to parse the following receipt text and return JSON:\n\n{ocr_text}"
-        classification = agent.run(classify_prompt)
+        print("BEFORE classify prompt:",classify_prompt)
+        classification = agent.invoke(classify_prompt)
+        print("AFTER INVOKE CLASSIFY PROMPT")
         st.subheader("Classification (LLM output)")
         st.json(json.loads(classification))
 
         # Next use policy retrieval + validation tool
         # pass classification JSON to policy tool
-        validation = agent.run(f"Use PolicyValidate tool with this expense JSON:\n{classification}")
+        validation = agent.invoke(f"Use PolicyValidate tool with this expense JSON:\n{classification}")
         st.subheader("Validation (Policy tool output)")
         st.json(json.loads(validation))
 
         # Approval decision (combine validation + classification)
         combined_input = f"{validation}|||{classification}"
-        decision = agent.run(f"Use ApprovalDecision tool with combined payload:\n{combined_input}")
+        decision = agent.invoke(f"Use ApprovalDecision tool with combined payload:\n{combined_input}")
         st.subheader("Decision")
         try:
             decision_json = json.loads(decision)
@@ -100,12 +102,12 @@ if uploaded_file:
                 corrected["department"] = user_dept
                 corrected["confidence"] = 0.99
                 # re-run validation
-                new_validation = agent.run(f"Use PolicyValidate tool with this expense JSON:\n{json.dumps(corrected)}")
+                new_validation = agent.invoke(f"Use PolicyValidate tool with this expense JSON:\n{json.dumps(corrected)}")
                 st.subheader("Re-validation after human review")
                 st.json(json.loads(new_validation))
                 # re-decide
                 new_combined = f"{new_validation}|||{json.dumps(corrected)}"
-                new_decision = agent.run(f"Use ApprovalDecision tool with combined payload:\n{new_combined}")
+                new_decision = agent.invoke(f"Use ApprovalDecision tool with combined payload:\n{new_combined}")
                 st.subheader("Final Decision after HITL")
                 st.json(json.loads(new_decision))
                 # persist audit

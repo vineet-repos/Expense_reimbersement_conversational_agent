@@ -1,7 +1,12 @@
 # agent/expense_agent.py
-from langchain.agents import initialize_agent, AgentType
-from langchain.memory import ConversationBufferMemory
-from langchain.tools import Tool
+import langchain
+from langchain.agents import create_agent
+
+# from langchain_core.memory import ConversationBufferMemory
+#from langchain.tools import Tool
+from langchain_community.tools import Tool
+#from langchain import hub 
+from langchain_google_genai import ChatGoogleGenerativeAI
 from agent.tools.ocr_tool import extract_text as ocr_extract_text
 from agent.tools.classify_tool import classify_receipt
 from agent.tools.policy_tool import policy_validate
@@ -19,14 +24,19 @@ tools = [
 ]
 
 # create memory
-memory = ConversationBufferMemory(memory_key="chat_history", return_messages=True)
+#memory = ConversationBufferMemory(memory_key="chat_history", return_messages=True)
+# prompt = hub.pull("hwchase17/react")
 
 def get_agent(llm):
-    agent = initialize_agent(
-        tools=tools,
-        llm=llm,
-        agent_type=AgentType.CONVERSATIONAL_REACT_DESCRIPTION,
-        memory=memory,
-        verbose=True
-    )
+    
+    agent = create_agent(model=llm, tools=tools)
+    
+   
+    #agent = initialize_agent(
+     #   tools=tools,
+      #  llm=llm,
+       # agent_type=AgentType.CONVERSATIONAL_REACT_DESCRIPTION,
+        #memory=memory,
+        #verbose=True
+    #)
     return agent

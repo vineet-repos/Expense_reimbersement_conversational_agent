@@ -25,12 +25,14 @@ def ocr_gemini_vision(image_path: str) -> str:
     model = genai.GenerativeModel("gemini-2.0-flash")
     # Gemini can handle multimodal prompt content; using a simple textual instruction with image
     # NOTE: actual SDK calls may differ; adjust if needed per google-generativeai docs
-    result = model.generate_content(["Extract text, date, amount, merchant, currency from this receipt:", img])
+    result = model.generate_content(["Extract text, date, amount, merchant, currency,purpose in python dictionary format from this receipt:", img])
+    print("Gemini vision sucees:",result.text)
     return result.text
 
 def extract_text(image_path: str) -> str:
     if USE_GEMINI and API_KEY:
         try:
+            print("Gemini vision call")
             return ocr_gemini_vision(image_path)
         except Exception as e:
             print("Gemini vision failed, falling back to local OCR:", e)
