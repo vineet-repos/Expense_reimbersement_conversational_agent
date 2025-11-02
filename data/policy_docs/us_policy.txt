@@ -1,0 +1,4 @@
+US Office Policy:
+- Expenses below $100 auto-approved.
+- For Uber/Lyft: global special rule (before 2024-06-01: < $50 auto, after 2024-06-01: < $75 auto).
+- Otherwise manager approval required.
